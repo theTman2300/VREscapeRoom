@@ -26999,7 +26999,7 @@ HingeJoint:
   m_Anchor: {x: 0, y: 0, z: 0.49}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 0, y: 0, z: 0}
+  m_ConnectedAnchor: {x: 0, y: 0, z: 0.49}
   m_UseSpring: 0
   m_Spring:
     spring: 0
@@ -27014,11 +27014,11 @@ HingeJoint:
   m_ExtendedLimits: 0
   m_UseAcceleration: 0
   m_Limits:
-    min: -6.45874
-    max: 109.964676
+    min: 0
+    max: 90
     bounciness: 0
     bounceMinVelocity: 0.2
-    contactDistance: 0
+    contactDistance: 2
   m_BreakForce: Infinity
   m_BreakTorque: Infinity
   m_EnableCollision: 1
@@ -64780,7 +64780,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2555312, y: 0.2555312, z: 0.2555312}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2085738354 stripped
+--- !u!114 &2085738360 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6393358215229914103, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
   m_PrefabInstance: {fileID: 2085738350}
@@ -67757,7 +67757,7 @@ MonoBehaviour:
   OnTeleport:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2085738354}
+      - m_Target: {fileID: 2085738360}
         m_TargetAssemblyTypeName: ForceDropItem, Assembly-CSharp
         m_MethodName: ForceDrop
         m_Mode: 1
