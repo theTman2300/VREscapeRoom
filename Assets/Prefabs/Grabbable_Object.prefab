@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3995570801021284657}
   - component: {fileID: 344392356960155726}
   - component: {fileID: 2756264313588848696}
+  - component: {fileID: 6393358215229914103}
   m_Layer: 10
   m_Name: Grabbable_Object
   m_TagString: Untagged
@@ -399,6 +400,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ecdaf10023d954383b2c7b2dc2117a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetGravityOnRelease
+--- !u!114 &6393358215229914103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8943497656985847958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 904e574869fe580478aa7f8fada39f3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForceDropItem
 --- !u!1001 &8253185038872651651
 PrefabInstance:
   m_ObjectHideFlags: 0

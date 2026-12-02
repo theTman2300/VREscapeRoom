@@ -1,9 +1,10 @@
-using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class XRCameraPortalTraveller : PortalTraveller
 {
     [SerializeField] Transform XROrigin;
+    [SerializeField] UnityEvent OnTeleport = new();
 
     public override void Teleport(Transform fromPortal, Transform toPortal, Vector3 pos, Quaternion rotation)
     {
@@ -13,5 +14,6 @@ public class XRCameraPortalTraveller : PortalTraveller
 
         transform.position = pos;
         transform.rotation = rotation;
+        OnTeleport.Invoke();
     }
 }

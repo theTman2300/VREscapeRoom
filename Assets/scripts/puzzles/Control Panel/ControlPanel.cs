@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ControlPanel : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class ControlPanel : MonoBehaviour
     [Space]
     [SerializeField] AudioSource errorAudio;
     [SerializeField] GameObject panel;
+    [SerializeField] UnityEvent OnCompletePuzzle = new();
     [Space]
     [SerializeField] SatelliteLever lever;
     [SerializeField] OrganicInput organicInput;
@@ -62,6 +64,7 @@ public class ControlPanel : MonoBehaviour
         if (lever.GetCurrentInput() == enabledSatelliteCount && organicInput.CheckCorrectObject() || skipPuzzle)
         {
             panel.SetActive(false);
+            OnCompletePuzzle.Invoke();
             puzzleActive = false;
         }
         else
