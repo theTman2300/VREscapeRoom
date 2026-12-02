@@ -649,7 +649,7 @@ MonoBehaviour:
         m_CallState: 2
   lever: {fileID: 481472264}
   organicInput: {fileID: 1891027887}
-  skipPuzzle: 1
+  skipPuzzle: 0
 --- !u!1 &9794596
 GameObject:
   m_ObjectHideFlags: 0
@@ -35622,7 +35622,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b88d3b75c2b66b439cd66ff7f09ef50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroScript
-  skipIntro: 1
+  skipIntro: 0
   fogColor: {r: 0, g: 0, b: 0, a: 1}
   fogDensity: 1
   lights: {fileID: 571215774}
@@ -59673,7 +59673,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45aff7896e24eaa42ad1fe061620c5f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserKeyboard
-  skipPuzzle: 1
+  skipPuzzle: 0
   code: turnoff
   displayText: {fileID: 462393143}
   emptyText: ---------------------
