@@ -52642,7 +52642,7 @@ MonoBehaviour:
         m_CallState: 2
   wireAmount: 8
   countdownText: {fileID: 252563890}
-  countdownSeconds: 4
+  countdownSeconds: 9
   failColor: {r: 1, g: 0, b: 0, a: 1}
   succesColor: {r: 0.017205596, g: 1, b: 0, a: 1}
 --- !u!1 &1709415597
