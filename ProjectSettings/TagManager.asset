@@ -15,6 +15,7 @@ TagManager:
   - Clippers
   - WireRepairTool
   - DimensionalObject
+  - OOBTrigger
   layers:
   - Default
   - TransparentFX
