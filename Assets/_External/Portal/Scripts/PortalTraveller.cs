@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using UnityEditor.PackageManager;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PortalTraveller : MonoBehaviour
 {
     [HideInInspector] public Vector3 previousOffsetFromPortal;
     [SerializeField] public GameObject graphics;
     public bool hasSliceGraphics = false;
+    [SerializeField] bool recreateCloneGraphicsOnPortalThresholdEnter = false;
     [HideInInspector] public Material[] materials;
     [HideInInspector] public GameObject cloneGraphics;
     [HideInInspector] public Material[] cloneMaterials;
@@ -14,6 +16,7 @@ public class PortalTraveller : MonoBehaviour
     [HideInInspector] public bool wasHeld = false;
     public bool isPlayer = false;
     [HideInInspector] public int portalEnterSide;
+    public UnityEvent OnTeleport = new();
 
     bool shouldShowCloneGraphics = false;
 
@@ -39,12 +42,19 @@ public class PortalTraveller : MonoBehaviour
     {
         transform.position = pos;
         transform.rotation = rotation;
+        OnTeleport.Invoke();
     }
 
     public virtual void EnterPortalThreshold()
     {
         if (graphics != null)
         {
+            if (recreateCloneGraphicsOnPortalThresholdEnter)
+            {
+                Destroy(cloneGraphics);
+                cloneGraphics = Instantiate(graphics, transform);
+            }
+
             shouldShowCloneGraphics = true;
             if (!graphics.activeSelf)
             {

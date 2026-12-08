@@ -28,6 +28,7 @@ public class ClipperLock : MonoBehaviour
         keyBase.GetComponent<Animator>().SetTrigger("Open");
     }
 
+    //called in animation
     public void OnLockAnimation()
     {
         //release clippers here

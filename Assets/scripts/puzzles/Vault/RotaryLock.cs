@@ -4,6 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class RotaryLock : MonoBehaviour
 {
+    [SerializeField] bool skipPuzzle = false;
     [SerializeField] int combintion = 5063;
     [SerializeField] Color correctColor;
     [Space]
@@ -22,6 +23,11 @@ public class RotaryLock : MonoBehaviour
 
     private void Start()
     {
+        if (skipPuzzle)
+        {
+            Debug.Log("Skipping rotary lock puzzle");
+        }
+
         if (displayTexts.Length == 0)
         {
             Debug.LogWarning("No Digits assigned to rotary lock");
@@ -55,7 +61,7 @@ public class RotaryLock : MonoBehaviour
         currentDigit++;
         if (currentDigit == displayTexts.Length)
         {
-            if (currentCombination == combintion)
+            if (currentCombination == combintion || skipPuzzle)
             {
                 foreach (TextMeshPro text in displayTexts)
                 {

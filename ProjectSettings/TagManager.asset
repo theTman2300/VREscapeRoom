@@ -16,6 +16,7 @@ TagManager:
   - WireRepairTool
   - DimensionalObject
   - OOBTrigger
+  - DimensionChecker
   layers:
   - Default
   - TransparentFX
