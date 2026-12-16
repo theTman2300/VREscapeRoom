@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.Events;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class PortalCloser : MonoBehaviour
@@ -19,6 +18,13 @@ public class PortalCloser : MonoBehaviour
     [SerializeField] MeshRenderer keyLight;
     [SerializeField] MeshRenderer diamondLight;
     [SerializeField] MeshRenderer dimensionLight;
+    [Header("Ending")]
+    [SerializeField] UnityEvent OnActivateSPC = new();
+    [SerializeField] AudioSource[] spcClosingSounds;
+    [SerializeField] GameObject[] portals;
+    [SerializeField] float endingDelaySeconds;
+    [SerializeField] string lodgeEndingScene;
+    [SerializeField] string spaceEndingScene;
 
     DimensionChecker dimensionChecker;
 
@@ -89,6 +95,39 @@ public class PortalCloser : MonoBehaviour
         {
             spcHasBeenActivated = true;
             Debug.Log("You did it");
+            StartPortalClosing();
+        }
+    }
+
+    void StartPortalClosing()
+    {
+        OnActivateSPC.Invoke();
+        foreach (AudioSource source in spcClosingSounds)
+        {
+            source.Play();
+        }
+    }
+
+    IEnumerator DoTransitionScene()
+    {
+        yield return new WaitForSeconds(spcClosingSounds[1].clip.length);
+
+        foreach (GameObject portalObject in portals)
+        {
+            portalObject.SetActive(false);
+        }
+
+        yield return new WaitForSeconds(endingDelaySeconds);
+
+        if (dimensionChecker.IsColliderInLodgeDimension(GameObject.FindWithTag("Player").GetComponent<Collider>()))
+        {
+            //lodge ending
+            Debug.Log("Lodge ending now");
+        }
+        else
+        {
+            //space ending
+            Debug.Log("Space ending now");
         }
     }
 }
