@@ -48684,11 +48684,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7152942649410771434, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_IsKinematic
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7942457647871423232, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.5710338
+      value: -0.423
       objectReference: {fileID: 0}
     - target: {fileID: 7942457647871423232, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_LocalPosition.y
@@ -48696,7 +48696,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7942457647871423232, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.2026596
+      value: -0.749
       objectReference: {fileID: 0}
     - target: {fileID: 7942457647871423232, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_LocalRotation.w
@@ -48728,7 +48728,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8811959923048629005, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8943497656985847958, guid: 4dd8615a75a310b4e932331c9a5fa4af, type: 3}
       propertyPath: m_Name
@@ -48770,7 +48770,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 1448858115}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1019714221}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
@@ -62485,7 +62485,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 314ba072d1fa08b48a49a697210dd35e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotaryLock
-  skipPuzzle: 0
+  skipPuzzle: 1
   combintion: 5063
   correctColor: {r: 0.29512462, g: 0.7735849, b: 0.24448201, a: 1}
   rotating: {fileID: 1481748267}

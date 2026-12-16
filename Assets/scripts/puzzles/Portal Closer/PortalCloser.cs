@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class PortalCloser : MonoBehaviour
@@ -106,6 +107,7 @@ public class PortalCloser : MonoBehaviour
         {
             source.Play();
         }
+        StartCoroutine(DoTransitionScene());
     }
 
     IEnumerator DoTransitionScene()
@@ -123,11 +125,13 @@ public class PortalCloser : MonoBehaviour
         {
             //lodge ending
             Debug.Log("Lodge ending now");
+            SceneManager.LoadScene(lodgeEndingScene);
         }
         else
         {
             //space ending
             Debug.Log("Space ending now");
+            SceneManager.LoadScene(spaceEndingScene);
         }
     }
 }

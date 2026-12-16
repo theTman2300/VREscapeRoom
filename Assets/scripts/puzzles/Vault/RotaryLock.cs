@@ -49,6 +49,8 @@ public class RotaryLock : MonoBehaviour
                 text.text = "-";
             }
         }
+        currentInput = GetCurrentNumber();
+        displayTexts[currentDigit].text = currentInput.ToString();
     }
 
     public void OnRelease()
@@ -57,7 +59,6 @@ public class RotaryLock : MonoBehaviour
 
         isTurning = false;
         currentCombination = currentCombination * 10 + currentInput;
-        print(currentDigit);
         currentDigit++;
         if (currentDigit == displayTexts.Length)
         {
@@ -85,15 +86,19 @@ public class RotaryLock : MonoBehaviour
         if (!lockEnabled) return;
         if (!isTurning) return;
 
-        //\operatorname{mod}\left(\operatorname{round}\left(\frac{\left(x\ \ -\ \left(\frac{36}{2}\right)\right)}{36}\right)\ +3,\ 10\right)
-        int number = modToInt(Mathf.RoundToInt((joint.angle - (18)) / 36) + 3, 10);
-
-        if (number != currentInput)
+        if (GetCurrentNumber() != currentInput)
         {
-            currentInput = number;
+            currentInput = GetCurrentNumber();
             displayTexts[currentDigit].text = currentInput.ToString();
             //you could play a sound here
         }
+    }
+
+    int GetCurrentNumber()
+    {
+        //\operatorname{mod}\left(\operatorname{round}\left(\frac{\left(x\ \ -\ \left(\frac{36}{2}\right)\right)}{36}\right)\ +3,\ 10\right)
+        int number = modToInt(Mathf.RoundToInt((joint.angle - (18)) / 36) + 3, 10);
+        return number;
     }
 
     void ReleaseVault()
