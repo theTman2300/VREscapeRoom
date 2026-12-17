@@ -3167,7 +3167,7 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     },
-    "m_TextureType": 0,
+    "m_TextureType": 1,
     "m_InputSpace": 4,
     "m_NormalOutputSpace": 3
 }
@@ -4284,10 +4284,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -3649.999755859375,
-            "y": -1009.9998779296875,
-            "width": 99.0,
-            "height": 33.99993896484375
+            "x": -3706.0,
+            "y": -1117.3333740234375,
+            "width": 129.333251953125,
+            "height": 126.666748046875
         }
     },
     "m_Slots": [
